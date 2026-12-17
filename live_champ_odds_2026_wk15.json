@@ -1,0 +1,389 @@
+{
+ "season": 2026,
+ "week": 15,
+ "teams": [
+  "BabouTheOcelot",
+  "twilke18",
+  "urbaneg",
+  "chuck10553"
+ ],
+ "n_seasons": 4000,
+ "scenario": "TT",
+ "generated_at": "2026-12-17T09:48:35",
+ "outcomes": [
+  {
+   "eliminated": [
+    "urbaneg"
+   ],
+   "winner": "chuck10553",
+   "champion": null,
+   "immunities": {
+    "BabouTheOcelot": [],
+    "twilke18": [],
+    "chuck10553": [
+     15
+    ]
+   },
+   "orders": [
+    [
+     "BabouTheOcelot",
+     "twilke18",
+     "urbaneg",
+     "chuck10553"
+    ],
+    [
+     "BabouTheOcelot",
+     "urbaneg",
+     "twilke18",
+     "chuck10553"
+    ],
+    [
+     "twilke18",
+     "BabouTheOcelot",
+     "urbaneg",
+     "chuck10553"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.2032,
+    "twilke18": 0.356,
+    "urbaneg": 0.0,
+    "chuck10553": 0.4407
+   }
+  },
+  {
+   "eliminated": [
+    "chuck10553"
+   ],
+   "winner": "urbaneg",
+   "champion": null,
+   "immunities": {
+    "BabouTheOcelot": [],
+    "twilke18": [],
+    "urbaneg": [
+     15
+    ]
+   },
+   "orders": [
+    [
+     "BabouTheOcelot",
+     "twilke18",
+     "chuck10553",
+     "urbaneg"
+    ],
+    [
+     "BabouTheOcelot",
+     "chuck10553",
+     "twilke18",
+     "urbaneg"
+    ],
+    [
+     "twilke18",
+     "BabouTheOcelot",
+     "chuck10553",
+     "urbaneg"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.2318,
+    "twilke18": 0.3035,
+    "urbaneg": 0.4647,
+    "chuck10553": 0.0
+   }
+  },
+  {
+   "eliminated": [
+    "urbaneg"
+   ],
+   "winner": "twilke18",
+   "champion": null,
+   "immunities": {
+    "BabouTheOcelot": [],
+    "twilke18": [
+     15
+    ],
+    "chuck10553": []
+   },
+   "orders": [
+    [
+     "BabouTheOcelot",
+     "urbaneg",
+     "chuck10553",
+     "twilke18"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.234,
+    "twilke18": 0.6378,
+    "urbaneg": 0.0,
+    "chuck10553": 0.1283
+   }
+  },
+  {
+   "eliminated": [
+    "chuck10553"
+   ],
+   "winner": "twilke18",
+   "champion": null,
+   "immunities": {
+    "BabouTheOcelot": [],
+    "twilke18": [
+     15
+    ],
+    "urbaneg": []
+   },
+   "orders": [
+    [
+     "BabouTheOcelot",
+     "chuck10553",
+     "urbaneg",
+     "twilke18"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.1888,
+    "twilke18": 0.6098,
+    "urbaneg": 0.2015,
+    "chuck10553": 0.0
+   }
+  },
+  {
+   "eliminated": [
+    "urbaneg"
+   ],
+   "winner": "chuck10553",
+   "champion": null,
+   "immunities": {
+    "BabouTheOcelot": [
+     14
+    ],
+    "twilke18": [],
+    "chuck10553": [
+     15
+    ]
+   },
+   "orders": [
+    [
+     "twilke18",
+     "urbaneg",
+     "BabouTheOcelot",
+     "chuck10553"
+    ],
+    [
+     "urbaneg",
+     "BabouTheOcelot",
+     "twilke18",
+     "chuck10553"
+    ],
+    [
+     "urbaneg",
+     "twilke18",
+     "BabouTheOcelot",
+     "chuck10553"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.3772,
+    "twilke18": 0.2565,
+    "urbaneg": 0.0,
+    "chuck10553": 0.3663
+   }
+  },
+  {
+   "eliminated": [
+    "urbaneg"
+   ],
+   "winner": "BabouTheOcelot",
+   "champion": null,
+   "immunities": {
+    "BabouTheOcelot": [
+     14,
+     15
+    ],
+    "twilke18": [],
+    "chuck10553": []
+   },
+   "orders": [
+    [
+     "twilke18",
+     "urbaneg",
+     "chuck10553",
+     "BabouTheOcelot"
+    ],
+    [
+     "urbaneg",
+     "twilke18",
+     "chuck10553",
+     "BabouTheOcelot"
+    ],
+    [
+     "urbaneg",
+     "chuck10553",
+     "twilke18",
+     "BabouTheOcelot"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.4522,
+    "twilke18": 0.3725,
+    "urbaneg": 0.0,
+    "chuck10553": 0.1752
+   }
+  },
+  {
+   "eliminated": [
+    "chuck10553"
+   ],
+   "winner": "urbaneg",
+   "champion": null,
+   "immunities": {
+    "BabouTheOcelot": [
+     14
+    ],
+    "twilke18": [],
+    "urbaneg": [
+     15
+    ]
+   },
+   "orders": [
+    [
+     "twilke18",
+     "chuck10553",
+     "BabouTheOcelot",
+     "urbaneg"
+    ],
+    [
+     "chuck10553",
+     "BabouTheOcelot",
+     "twilke18",
+     "urbaneg"
+    ],
+    [
+     "chuck10553",
+     "twilke18",
+     "BabouTheOcelot",
+     "urbaneg"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.3715,
+    "twilke18": 0.1993,
+    "urbaneg": 0.4293,
+    "chuck10553": 0.0
+   }
+  },
+  {
+   "eliminated": [
+    "chuck10553"
+   ],
+   "winner": "BabouTheOcelot",
+   "champion": null,
+   "immunities": {
+    "BabouTheOcelot": [
+     14,
+     15
+    ],
+    "twilke18": [],
+    "urbaneg": []
+   },
+   "orders": [
+    [
+     "twilke18",
+     "chuck10553",
+     "urbaneg",
+     "BabouTheOcelot"
+    ],
+    [
+     "chuck10553",
+     "twilke18",
+     "urbaneg",
+     "BabouTheOcelot"
+    ],
+    [
+     "chuck10553",
+     "urbaneg",
+     "twilke18",
+     "BabouTheOcelot"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.42,
+    "twilke18": 0.2983,
+    "urbaneg": 0.2818,
+    "chuck10553": 0.0
+   }
+  },
+  {
+   "eliminated": [
+    "urbaneg"
+   ],
+   "winner": "twilke18",
+   "champion": null,
+   "immunities": {
+    "BabouTheOcelot": [
+     14
+    ],
+    "twilke18": [
+     15
+    ],
+    "chuck10553": []
+   },
+   "orders": [
+    [
+     "urbaneg",
+     "BabouTheOcelot",
+     "chuck10553",
+     "twilke18"
+    ],
+    [
+     "urbaneg",
+     "chuck10553",
+     "BabouTheOcelot",
+     "twilke18"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.3645,
+    "twilke18": 0.5483,
+    "urbaneg": 0.0,
+    "chuck10553": 0.0872
+   }
+  },
+  {
+   "eliminated": [
+    "chuck10553"
+   ],
+   "winner": "twilke18",
+   "champion": null,
+   "immunities": {
+    "BabouTheOcelot": [
+     14
+    ],
+    "twilke18": [
+     15
+    ],
+    "urbaneg": []
+   },
+   "orders": [
+    [
+     "chuck10553",
+     "BabouTheOcelot",
+     "urbaneg",
+     "twilke18"
+    ],
+    [
+     "chuck10553",
+     "urbaneg",
+     "BabouTheOcelot",
+     "twilke18"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.3352,
+    "twilke18": 0.4998,
+    "urbaneg": 0.165,
+    "chuck10553": 0.0
+   }
+  }
+ ]
+}

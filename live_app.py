@@ -31,6 +31,7 @@ SORTS = {
     "Points now": (["current"], [False]),
     "Projected final": (["expected_final"], [False]),
     "First-place chance": (["p_first", "p_in_elim_spot", "expected_final"], [False, True, True]),
+    "Title chance": (["p_title", "p_first", "expected_final"], [False, False, False]),
 }
 
 
@@ -148,6 +149,26 @@ st.caption(f"{k} team{'s' if k != 1 else ''} eliminated this week" + (f" · 🛡
            + f" · projection: {gl.PROJECTION_LABELS[projection]}")
 
 
+def outcome_table(snap):
+    """Expander under the cards: every way this week can end, its live chance and each team's title odds in it."""
+    champ, probs = snap.get("champ"), snap.get("outcome_probs")
+    if not champ or probs is None:
+        return
+    teams = list(champ["teams"])
+    rows = []
+    for o, p in sorted(zip(champ["outcomes"], probs), key=lambda x: -x[1]):
+        kept = [t for t, v in o["immunities"].items() if v and t != o["winner"] or len(v) > 1]
+        rows.append({"Chance": p * 100, "First (immunity)": o["winner"], "Cut": ", ".join(o["eliminated"]),
+                     "Also immune next week": ", ".join(kept), **{t: o["title"].get(t, 0.0) * 100 for t in teams}})
+    with st.expander("Title odds by how this week ends"):
+        st.caption(f"Each row is one way this week can finish. Chance = share of this page's simulations of the week that end that way. "
+                   f"Team columns = that team's chance of winning the league if it does ({champ.get('n_seasons', '?')} simulated rest-of-seasons each, "
+                   f"generated {str(champ.get('generated_at', ''))[:16].replace('T', ' ')}). A team's Title bar sums Chance x its column.")
+        num = st.column_config.NumberColumn
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                     column_config={"Chance": num("Chance", format="%.1f%%"), **{t: num(t, format="%.1f%%") for t in teams}})
+
+
 # ---------------------------------------------------------------- live panel
 @st.fragment(run_every=f"{refresh}s")
 def live_panel():
@@ -199,12 +220,13 @@ def live_panel():
             st.caption("Left edge: 🔴 in an elimination spot (the teams most likely to be cut) · 🟠 5%+ chance of elimination · 🟢 under 5% · dark green 10%+ chance of first place. "
                        "🛡 Immune teams are blue on top; below it they're coloured by their chance of finishing in a cut spot, as if they weren't immune.")
             st.markdown(live_cards.cards_html(s, snap["k"], my_team, details=snap["details"]), unsafe_allow_html=True)
+            outcome_table(snap)
         else:
             t = s.copy()
             t["team"] = [("★ " if o == my_team else "") + ("🛡 " if imm else "") + o for o, imm in zip(t["owner"], t["immune"])]
             t["status"] = ["LOCKED" if lk else ("immune" if imm else "") for lk, imm in zip(t["locked"], t["immune"])]
             t["done"] = t["progress"] * 100
-            for c in ("p_in_elim_spot", "p_first"):
+            for c in ("p_in_elim_spot", "p_first", "p_title"):
                 t[c] = t[c] * 100
             pct = st.column_config.ProgressColumn
             cols = {
@@ -218,9 +240,11 @@ def live_panel():
                                       help="Chance of finishing among this week's cut spots. For a non-immune team this is the same as its elimination chance; "
                                            "for an immune team this is its chance of losing immunity (and, if that cascades past it, the actual cut still lands on the next non-immune team down)."),
                 "p_first": pct("P(first)", format="%.1f%%", min_value=0, max_value=100),
+                "p_title": pct("P(title)", format="%.1f%%", min_value=0, max_value=100, help="Chance of winning the league: this week's live odds of each outcome x the rest-of-season title odds in it"),
                 "status": "Status",
             }
-            show = ["rank_now", "team", "current", "expected_final", "sd_remaining", "done", "p_in_elim_spot", "p_first", "status"]
+            show = ["rank_now", "team", "current", "expected_final", "sd_remaining", "done", "p_in_elim_spot", "p_first"] \
+                + (["p_title"] if t["p_title"].notna().any() else []) + ["status"]
             st.dataframe(t[show], hide_index=True, width="stretch", column_config={c: cols[c] for c in show}, height=min(880, 40 + 35 * len(t)))
 
     with tab_detail:
@@ -322,4 +346,6 @@ with st.expander("How this works"):
                 "**Finish in elim spot** = chance of finishing among this week's cut spots. For a non-immune team that's its elimination chance; for an immune team it's the chance it loses "
                 "immunity -- and if two immune teams both land in cut spots, the actual cuts cascade down to the next non-immune teams below them, so e.g. in a 2-cut week a non-immune team in "
                 "last with two immune teams 2nd/3rd-to-last means both immune teams lose immunity AND the non-immune team 4th-to-last is the second real cut. **First** = chance of the week's highest score. "
+                "**Title** (late season) = chance of winning the league: every way this week can end (who's cut, who earns immunity, who keeps one) has its own "
+                "rest-of-season title odds from the season simulator, and the bar adds them up weighted by how likely each ending is in this page's simulations of the week. "
                 "Ties in points are shown as T-ranks.")

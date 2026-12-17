@@ -45,7 +45,7 @@ div[data-testid="stElementContainer"]:has(.gbn) { position: sticky; top: 3.75rem
 .gb { display: grid; grid-template-columns: 5rem 1fr 3.4rem; align-items: center; gap: .45rem; margin: .2rem 0; font-size: .82rem; }
 .gt { height: .62rem; background: rgba(128,128,128,.28); border-radius: 999px; overflow: hidden; }
 .gf { height: 100%; border-radius: 999px; }
-.gf.el { background: #e5484d; } .gf.fi { background: #30a46c; }
+.gf.el { background: #e5484d; } .gf.fi { background: #30a46c; } .gf.ti { background: #d4a017; }
 .gp { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .gpl { margin-top: .35rem; font-size: .72rem; line-height: 1.4; opacity: .8; }
 .gpl b { opacity: 1; font-weight: 700; }
@@ -155,6 +155,9 @@ def team_card(row, k, is_me=False, details=None):
     name = ("★ " if is_me else "") + str(row["owner"])
     rank = f'{"T" if bool(row.get("rank_tied", False)) else "#"}{int(row["rank_now"])}'      # T = tied (e.g. everyone on 0 before kickoff)
     bars = _bar("Elim spot", pin, "el") + _bar("First", pf, "fi")
+    pt = row.get("p_title")
+    if pt is not None and pt == pt:                                    # NaN when this week has no title-odds file
+        bars += _bar("Title", float(pt) * 100, "ti")
     players = player_list_html(details, "pre", "Yet to play") + player_list_html(details, "in", "In play")
     return (
         f'<div class="gc {cls}"><div class="gh"><span class="gr">{rank}</span>'

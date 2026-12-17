@@ -335,6 +335,41 @@ def load_inputs(path):
         return json.load(fh)
 
 
+def load_champ_odds(season, week, folder=HERE):
+    """live_champ_odds_<season>_wk<week>.json (guillotine_sim/scripts/champ_outcomes.py): every way this week can end (who is cut, who
+    earns immunity, who keeps one) with each team's rest-of-season title odds in it, and the finishing orders that lead to it. None if absent."""
+    try:
+        with open(os.path.join(folder, f"live_champ_odds_{season}_wk{week}.json"), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def title_odds(owners, total, champ):
+    """Each team's title chance: sum over this week's outcomes of P(outcome) x its rest-of-season title odds in that outcome. P(outcome)
+    comes from the week's simulated final scores: each simulation's finishing order (lowest to highest) belongs to exactly one outcome.
+    owners: the teams in `total`'s row order; total: (teams x sims) final scores. Returns (p_title array, P(outcome) array), or (None, None)
+    when `champ` is missing or its teams aren't exactly this week's teams."""
+    if not champ:
+        return None, None
+    low = [str(o).lower() for o in owners]
+    if sorted(low) != sorted(str(t).lower() for t in champ.get("teams", [])):
+        return None, None
+    T, outs = len(low), champ["outcomes"]
+    rank = total.argsort(axis=0).argsort(axis=0)                               # 0 = lowest, per simulation
+    code = (rank * (T ** np.arange(T))[:, None]).sum(axis=0)                  # the finishing order as one integer
+    lookup = {}
+    for j, o in enumerate(outs):
+        for order in o["orders"]:
+            pos = {str(t).lower(): i for i, t in enumerate(order)}
+            lookup[sum(pos[low[r]] * T ** r for r in range(T))] = j
+    idx = np.array([lookup.get(int(c), -1) for c in code]) if T > 7 else \
+        np.vectorize(lambda c: lookup.get(int(c), -1), otypes=[int])(code)
+    p_out = np.bincount(idx[idx >= 0], minlength=len(outs)) / max(len(code), 1)
+    title = np.array([[float({str(t).lower(): p for t, p in o["title"].items()}.get(w, 0.0)) for w in low] for o in outs])   # outcomes x teams
+    return p_out @ title, p_out
+
+
 # ------------------------------------------------------------------ the math
 # How uncertain a player's score is. Fitted on 2021-25 player-weeks (Sleeper projection vs actual points, this league's scoring): see
 # variance_tests/RESULTS.md. The sd of a player's full-game score is s0 + s1 x his projection (position by position), and a QB's surprise is
@@ -596,8 +631,9 @@ def live_team_table(matchups, inputs, games, projection=None, slots=None, varian
     return pd.DataFrame(out), details
 
 
-def simulate_standings(teams, k, immune_owners=(), n_sims=20000, seed=42):
-    """Adds P(last), P(2nd-to-last), P(eliminated), P(in an elimination spot), P(first place) to the team table."""
+def simulate_standings(teams, k, immune_owners=(), n_sims=20000, seed=42, champ=None):
+    """Adds P(last), P(2nd-to-last), P(eliminated), P(in an elimination spot), P(first place) to the team table, and P(title) when `champ`
+    (load_champ_odds) covers this week: then t.attrs["outcome_probs"] holds P(each outcome) in champ["outcomes"] order."""
     t = teams.copy().reset_index(drop=True)
     T = len(t)
     if T == 0:
@@ -625,6 +661,10 @@ def simulate_standings(teams, k, immune_owners=(), n_sims=20000, seed=42):
         t["p_in_elim_spot"] = (total <= cutoff[None, :]).mean(axis=1)
     else:
         t["p_in_elim_spot"] = 0.0
+    p_title, p_out = title_odds(list(t["owner"]), total, champ)
+    t["p_title"] = p_title if p_title is not None else np.nan
+    if p_out is not None:
+        t.attrs["outcome_probs"] = [float(x) for x in p_out]
     t["immune"] = immune
     t["locked"] = (t["expected_remaining"] == 0) & (t["sd_remaining"] == 0)
     t["k"] = k_eff
@@ -682,8 +722,9 @@ def live_snapshot(league_id, season, week, inputs, immune_owners=(), k=None, n_s
     teams, details = live_team_table(matchups, inputs, games, projection, fetch_roster_positions(league_id), variance_model)
     if k is None:
         k = int(inputs.get("eliminations_by_week", {}).get(str(week), 1))
-    standings = simulate_standings(teams, k, immune_owners, n_sims)
-    return {"standings": standings, "details": details, "games": games, "k": k, "projection": projection or DEFAULT_PROJECTION,
+    champ = load_champ_odds(season, week)
+    standings = simulate_standings(teams, k, immune_owners, n_sims, champ=champ)
+    return {"standings": standings, "champ": champ, "outcome_probs": standings.attrs.get("outcome_probs"), "details": details, "games": games, "k": k, "projection": projection or DEFAULT_PROJECTION,
             "variance_model": variance_model if variance_model in VARIANCE_MODELS else DEFAULT_VARIANCE_MODEL,
             "clock_source": clock["source"], "clock_estimated": clock["estimated"], "clock_attempts": clock["attempts"],
             "fetched_at": time.strftime("%Y-%m-%d %H:%M:%S"), "fetched_epoch": time.time(),
