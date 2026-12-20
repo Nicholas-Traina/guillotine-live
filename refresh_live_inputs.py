@@ -159,8 +159,10 @@ def validate_run(ns, season, week, payload):
         problems.append(f"training seasons with too few rows (season, rows): {thin}")
     if len(ns["all_rows"]) < 5:
         problems.append(f"only {len(ns['all_rows'])} training seasons loaded")
-    if len(payload.get("players", {})) < 100:
-        problems.append(f"export has only {len(payload.get('players', {}))} players")
+    players = payload.get("players", {})                                                           # rostered only at this point
+    n_rosters = len({v.get("roster_id") for v in players.values() if v.get("roster_id")})          # shrinks as teams are cut
+    if n_rosters < 2 or len(players) < 30:                                                       # ~34 left even at the 2-team final
+        problems.append(f"export has only {len(players)} players on {n_rosters} rosters")
     missing = {"QB", "RB", "WR", "TE", "K", "DEF"} - set(payload.get("sigma_by_position", {}))
     if missing:
         problems.append(f"no uncertainty estimate for positions {sorted(missing)}")
