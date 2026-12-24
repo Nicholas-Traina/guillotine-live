@@ -160,6 +160,8 @@ def outcome_table(snap):
         kept = [t for t, v in o["immunities"].items() if v and t != o["winner"] or len(v) > 1]
         rows.append({"Chance": p * 100, "First (immunity)": o["winner"], "Cut": ", ".join(o["eliminated"]),
                      "Also immune next week": ", ".join(kept), **{t: o["title"].get(t, 0.0) * 100 for t in teams}})
+    if all(o["winner"] == "—" for o in champ["outcomes"]):     # 2-team final next week: immunity no longer matters, only who is cut
+        rows = [{k: v for k, v in r.items() if k not in ("First (immunity)", "Also immune next week")} for r in rows]
     with st.expander("Title odds by how this week ends"):
         st.caption(f"Each row is one way this week can finish. Chance = share of this page's simulations of the week that end that way. "
                    f"Team columns = that team's chance of winning the league if it does ({champ.get('n_seasons', '?')} simulated rest-of-seasons each, "

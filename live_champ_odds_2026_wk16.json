@@ -1,0 +1,74 @@
+{
+ "season": 2026,
+ "week": 16,
+ "teams": [
+  "BabouTheOcelot",
+  "twilke18",
+  "chuck10553"
+ ],
+ "n_seasons": 4000,
+ "scenario": "TT",
+ "generated_at": "2026-12-24T11:07:21",
+ "outcomes": [
+  {
+   "eliminated": [
+    "BabouTheOcelot"
+   ],
+   "winner": "\u2014",
+   "champion": null,
+   "immunities": {},
+   "orders": [
+    [
+     "BabouTheOcelot",
+     "twilke18",
+     "chuck10553"
+    ],
+    [
+     "BabouTheOcelot",
+     "chuck10553",
+     "twilke18"
+    ],
+    [
+     "twilke18",
+     "BabouTheOcelot",
+     "chuck10553"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.0,
+    "twilke18": 0.7943,
+    "chuck10553": 0.2057
+   }
+  },
+  {
+   "eliminated": [
+    "chuck10553"
+   ],
+   "winner": "\u2014",
+   "champion": null,
+   "immunities": {},
+   "orders": [
+    [
+     "twilke18",
+     "chuck10553",
+     "BabouTheOcelot"
+    ],
+    [
+     "chuck10553",
+     "BabouTheOcelot",
+     "twilke18"
+    ],
+    [
+     "chuck10553",
+     "twilke18",
+     "BabouTheOcelot"
+    ]
+   ],
+   "title": {
+    "BabouTheOcelot": 0.3235,
+    "twilke18": 0.6765,
+    "chuck10553": 0.0
+   }
+  }
+ ]
+}
